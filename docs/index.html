@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101a19">
+  <title>万园之园 · 圆明园三维艺术短片</title>
+  <meta name="description" content="从大水法遗址出发，循水声穿过海晏堂、书房与福海。用 92.5 秒，回望一座消逝的园林。">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #101a19;
+      --paper: #f7f0dc;
+      --gold: #e1c391;
+      --dull: #a6b2a9;
+      --line: #aeae903d;
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+      --sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 50% 26%, #24342f, transparent 73%), var(--ink);
+      color: var(--paper);
+      font: 14px/1.6 var(--sans);
+      min-height: 100vh;
+    }
+    main { width: min(91%, 1220px, max(820px, 119vh)); margin: auto }
+    a { color: inherit; text-decoration: none }
+    button { cursor: pointer; color: inherit; background: none; padding: 0; font: inherit; border: 0 }
+    a:hover, button:hover { color: var(--gold) }
+    :focus-visible { outline: 2px solid #f7d49a; outline-offset: 4px }
+    svg { display: block; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round }
+    .row, header, footer, .brand, .cta, .name, .chapter {
+      display: flex;
+      align-items: center;
+    }
+    header, footer { justify-content: space-between; gap: 16px }
+    header { min-height: clamp(74px, 10vh, 108px) }
+    .brand { gap: 14px }
+    .brand svg { width: 45px; color: var(--gold) }
+    .brand b { font: 600 21px var(--serif); letter-spacing: .18em }
+    .roman {
+      font: 12px/1.3 Georgia, "Times New Roman", serif;
+      letter-spacing: .23em;
+      color: var(--gold);
+    }
+    .brand .roman { margin-left: 2px; padding-left: 20px; border-left: 1px solid var(--line) }
+    .note, footer a, .sources { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; letter-spacing: .12em }
+    .note svg, .sources svg, footer svg { width: 17px; color: var(--gold) }
+
+    /* Keep the still and the film in the same frame, including on small screens. */
+    .stage { position: relative; aspect-ratio: 16 / 9; background: #080e0e; isolation: isolate }
+    video, .poster { position: absolute; inset: 0; width: 100%; height: 100%; display: block }
+    video { object-fit: contain }
+    .poster {
+      text-align: left;
+      color: #fff9e5;
+      background:
+        linear-gradient(72deg,#03100ff2, #07100c65 30%,transparent 57%),
+        linear-gradient(0deg,#05131082, transparent 45%), url("poster.jpg") center / cover, #20332e;
+      box-shadow: inset 0 0 0 1px #f0e4c426;
+    }
+    .poster:hover { color: #fff9e5 }
+    .poster[hidden] { display: none }
+    .titles { position: absolute; bottom: 10%; left: 6%; text-shadow: 0 2px 20px #0008 }
+    .kicker {
+      display: flex; align-items: center; gap: 1em;
+      font: 500 clamp(14px, 1.6vw, 20px)/1.6 var(--serif); letter-spacing: .35em;
+    }
+    .kicker:before { content: ""; width: 1.9em; height: 1px; background: currentColor }
+    .name {
+      margin: .17em 0 .45em -.035em;
+      font: 600 clamp(52px,min(7.1vw,9.8vh),98px)/1.38 var(--serif);
+      letter-spacing: .095em;
+    }
+    .seal {
+      letter-spacing: 0;
+      background: #a33524;
+      box-shadow: 0 0 0 2px #a33524;
+      border: 1px solid #e9bca3;
+      color: #ffebcb;
+      margin-left: .43em;
+      text-shadow: none;
+      padding: .15em .14em;
+      font: 500 .20em/1.18 var(--serif);
+      writing-mode: vertical-rl;
+      border-radius: 1px;
+    }
+    .cta { gap: 15px; font: 500 16px/1.4 var(--sans); letter-spacing: .17em }
+    .play {
+      display: grid; place-items: center;
+      color: var(--ink); background: #fff7dc;
+      width: 3.2em; height: 3.2em;
+      border-radius: 50%; box-shadow: 0 0 0 5px #fffbeb20;
+      transition: transform .25s, background .25s;
+    }
+    .play svg { width: 36%; fill: currentColor; stroke: none }
+    .poster:hover .play, .poster:focus-visible .play { transform: scale(1.09); background: #ffe1ad }
+    .duration { letter-spacing: .09em; font: 14px/1 Georgia,serif; font-variant-numeric: tabular-nums }
+    .duration::before { content: ""; display: inline-block; height: .9em; border-left: 1px solid #fffa; margin-right: 15px; vertical-align: -.06em }
+    .failure {
+      position: absolute; inset: 0; background: #0c1716ed; text-align: center; padding: 18px;
+      display: grid; align-content: center; justify-items: center; gap: 8px;
+    }
+    .failure[hidden] { display: none }
+    .failure a { text-decoration: underline; color: var(--gold); text-underline-offset: 5px }
+
+    nav { display: grid; grid-template-columns: repeat(4,1fr); gap: clamp(10px,2vw,32px); margin-top: 25px }
+    .chapter {
+      position: relative; gap: clamp(12px,1.5vw,25px);
+      padding: clamp(18px,2.5vh,30px) 0;
+      border-top: 1px solid var(--line);
+      text-align: left;
+    }
+    .chapter::before {
+      content: ""; position: absolute; inset: -1px 0 auto;
+      height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left;
+      transition: transform .35s;
+    }
+    .chapter:hover::before, .chapter:focus-visible::before, .chapter[aria-current]::before { transform: scaleX(1) }
+    .chapter svg { width: clamp(48px, 5.1vw, 76px); color: #a3b5ab; stroke-width: 1.25 }
+    .chapter:hover svg, .chapter[aria-current] svg, .chapter[aria-current] { color: var(--gold) }
+    .chapter b { display: block; font: 500 clamp(18px, 1.8vw, 23px)/1.5 var(--serif); letter-spacing: .15em }
+    .chapter time { display: block; margin-top: .22em; color: var(--dull); font: 14px/1.4 Georgia, serif; letter-spacing: .1em }
+    footer { border-top: 1px solid var(--line); color: var(--dull); font-size: 13px; padding: 10px 0 24px; letter-spacing: .06em }
+    footer p { margin: 0 }
+    footer a { flex: none; gap: 5px }
+
+    dialog {
+      padding: 0;
+      color: var(--paper);
+      background: #172825;
+      border: 1px solid #c4b49080;
+      width: min(90%, 565px); max-height: 85vh;
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop { background: #050909cc }
+    article { padding: clamp(24px, 5vw, 52px) }
+    h2 { margin: .3em 0 .75em; font: 500 30px/1.6 var(--serif); letter-spacing: .2em }
+    article p { line-height: 2; font-size: 15px; color: #dbdfd3 }
+    .sources { color: var(--gold); border-top: 1px solid var(--line); padding-top: 18px; margin-top: 12px }
+    .sources:hover { text-decoration: underline; text-underline-offset: 6px }
+    .dismiss { position: absolute; right: 10px; top: 10px; width: 44px; height: 44px; display: grid; place-items: center }
+    .dismiss svg { width: 21px }
+    @media (max-width: 720px) {
+      main { width: 92% }
+      header { min-height: 68px }
+      .brand { gap: 10px }
+      .brand svg { width: 36px }
+      .brand b { font-size: 19px }
+      .brand .roman { display: none }
+      .note { font-size: 13px }
+      .titles { bottom: 11% }
+      .kicker { font-size: clamp(12px,2.4vw,15px); letter-spacing: .25em }
+      .name { font-size: 9.2vw }
+      .seal { font-size: max(10px, .22em) }
+      .cta { gap: 10px; font-size: 13px; letter-spacing: .1em }
+      .play { width: 2.4em; height: 2.4em; box-shadow: 0 0 0 3px #fffbeb24 }
+      .duration { font-size: 12px }
+      .duration::before { margin-right: 10px }
+      nav { margin-top: 20px }
+      .chapter { flex-direction: column; gap: 9px; text-align: center; padding: 17px 0 }
+      .chapter svg { width: clamp(46px, 14vw, 65px) }
+      .chapter b { font-size: 17px; letter-spacing: .09em }
+      .chapter time { font-size: 13px }
+      footer { align-items: flex-start; flex-direction: column; gap: 0; font-size: 12px; padding-top: 18px }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { transition: none !important }
+    }
+  </style>
+  <noscript><style>.poster, .note, nav { display: none }</style></noscript>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 52 44" aria-hidden="true" stroke-width="1.4">
+        <path d="M26 2v5M22 8h8M4 12q5 4 18-4m8 0q13 8 18 4l-5 5H9zM17 18q-2 6-15 4l6 5h36l6-5q-13 2-15-4M13 27v7m6-7v7m14-7v7m6-7v7M8 34h36M3 38h28m5 0h12m-34 4h21"/>
+      </svg>
+      <b>圆明园</b><span class="roman" lang="en">YUANMINGYUAN</span>
+    </div>
+    <button class="note" type="button" aria-haspopup="dialog" aria-controls="notes">
+      <svg viewBox="0 0 20 20" aria-hidden="true" stroke-width="1.3">
+        <path d="M10 17Q6 14 1 15V3q5-1 9 2 4-3 9-2v12q-5-1-9 2V5"/>
+      </svg>
+      复原手记
+    </button>
+  </header>
+
+  <section class="stage" aria-label="万园之园 · 圆明园三维艺术短片">
+    <video id="film" src="film.mp4" poster="poster.jpg" controls preload="none" playsinline
+           aria-label="《万园之园》网页预览，时长 92.5 秒" tabindex="0">
+      <a href="film.mp4">直接观看短片</a>
+    </video>
+    <button type="button" class="poster" aria-label="播放《万园之园》短片，时长 92.5 秒">
+      <span class="titles">
+        <span class="kicker">一场时间逆行</span>
+        <span class="name">万园之园<span class="seal" aria-hidden="true">回望</span></span>
+        <span class="cta">
+          <span class="play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.3q0-1.4 1.4-.7l13 7.7q1 .7 0 1.4l-13 7.7Q4 19.1 4 17.7Z"/></svg></span>
+          <span id="label">播放短片</span><span class="duration">01:32.5</span>
+        </span>
+      </span>
+    </button>
+    <div class="failure" role="alert" hidden>
+      <span>暂时无法播放。请刷新页面，或直接打开影片。</span>
+      <a href="film.mp4">打开影片文件</a>
+    </div>
+  </section>
+
+  <nav aria-label="选择章节，从对应时间播放">
+    <button class="chapter" type="button" data-time="0" aria-controls="film" aria-current="step">
+      <svg viewBox="0 0 72 46" aria-hidden="true">
+        <path d="M3 41h66M13 44h46M17 37V20q7 0 9-9Q28 3 36 3t10 8q2 9 9 9v17M29 37V20a7 7 0 0 1 14 0v17M25 37V19a11 11 0 0 1 22 0v18M12 37h48m-24 0v-8m-5 0h10l2-3H29zM36 26v-8m-5 6q0-7 5-5 5-2 5 5M5 37V23h7v14m48 0V23h7v14M3 23h11m44 0h11M8.5 23v-8m55 8v-8M4 19q5-8 9 0m46 0q5-8 9 0"/>
+      </svg>
+      <span><b>大水法</b><time datetime="PT0S">00:00</time></span>
+    </button>
+    <button class="chapter" type="button" data-time="32" aria-controls="film">
+      <svg viewBox="0 0 72 46" aria-hidden="true">
+        <path d="M2 40h68M18 44h36M9 32V14h15l4-6h16l4 6h15v18M5 14l4-4h13m28 0h13l4 4M25 30V14h22v16M32 26v-5a4 4 0 0 1 8 0v5M14 26v-6a3 3 0 0 1 6 0v6m32 0v-6a3 3 0 0 1 6 0v6M36 8V3M4 36q18 0 20-8h24q2 8 20 8M13 36q10 0 16-8m30 8q-10 0-16-8M28 36q8-11 16 0Z"/>
+      </svg>
+      <span><b>海晏堂</b><time datetime="PT32S">00:32</time></span>
+    </button>
+    <button class="chapter" type="button" data-time="52" aria-controls="film">
+      <svg viewBox="0 0 72 46" aria-hidden="true">
+        <path d="M8 38h56M13 42h46M13 38V4h46v34M16 38V7h40v31M16 12h40M20 7v5m8-5v5m8-5v5m8-5v5m8-5v5M16 17h8v12h-8m40-12h-8v12h8m-40-6h8m24 0h8M20 17v12m32-12v12M30 29a8 8 0 1 1 12 0M24 33h24m-21 0v5m18-5v5m-14-8h7m3 0h3v-5h-3zm1-5-1-4m2 4 2-5"/>
+      </svg>
+      <span><b>书房</b><time datetime="PT52S">00:52</time></span>
+    </button>
+    <button class="chapter" type="button" data-time="69" aria-controls="film">
+      <svg viewBox="0 0 72 46" aria-hidden="true">
+        <path d="M1 31q7-9 13-6t12 5M45 30q4-8 7-7t5 0q6-11 14 6M14 34q22-10 44 0M26 29V18m20 0v11m-15-1V18m10 10V18M36 4v5m-3 0h6m-21 4q6 3 15-4m6 0q9 7 15 4l-5 5H23l-5-5M4 35h64M10 39h22m6 0h20m-37 4h26M3 11q3-1 5 2 1-4 5-4m1-4q3-1 5 1 0-3 4-4"/>
+      </svg>
+      <span><b>福海</b><time datetime="PT1M9S">01:09</time></span>
+    </button>
+  </nav>
+
+  <footer>
+    <p>网页预览　·　三维艺术复原，非遗址实拍。</p>
+    <a href="https://github.com/linxMeng23/yuanmingyuan-reconstruction#readme" target="_blank" rel="noopener noreferrer">
+      项目源码
+      <svg viewBox="0 0 20 20" aria-hidden="true" stroke-width="1.4"><path d="M5 15 15 5M5 5h10v10"/></svg>
+    </a>
+  </footer>
+</main>
+
+<dialog id="notes" aria-labelledby="note-title">
+  <article>
+    <form method="dialog"><button aria-label="关闭手记" class="dismiss" autofocus>
+      <svg viewBox="0 0 20 20" aria-hidden="true" stroke-width="1.4"><path d="M4 4l12 12M16 4 4 16"/></svg>
+    </button></form>
+    <span class="roman" lang="en">YUANMINGYUAN</span>
+    <h2 id="note-title">复原手记</h2>
+    <p>如果让时间倒流，眼前这座残拱下，最先回来的会不会是水声？</p>
+    <p>从大水法的断壁出发，循着水声来到海晏堂。十二生肖依次报时，转眼，书案上铺开一卷山水。再往远处，福海的岛屿渐渐浮出水面。</p>
+    <p>大水法与海晏堂的造型参考了故宫博物院藏《圆明园铜版画册》。水钟报时经过时间压缩，书房陈设、福海岸线与桥梁位置含有艺术想象，并非依据测绘数据逐一还原。</p>
+    <a class="sources" href="https://github.com/linxMeng23/yuanmingyuan-reconstruction/blob/main/%E5%A4%8D%E5%8E%9F%E8%AF%B4%E6%98%8E.md" target="_blank" rel="noopener noreferrer">
+      查阅史料与复原说明
+      <svg viewBox="0 0 20 20" aria-hidden="true" stroke-width="1.4"><path d="M5 15 15 5M5 5h10v10"/></svg>
+    </a>
+  </article>
+</dialog>
+<script>
+  const film = document.querySelector('#film');
+  const cover = document.querySelector('.poster');
+  const errorBox = document.querySelector('.failure');
+  const notes = document.querySelector('#notes');
+  const chapters = [...document.querySelectorAll('.chapter')];
+  let pendingTime = null;
+  let activeChapter = 0;
+
+  // Give the poster, not the covered native video controls, the initial tab stop.
+  film.controls = false;
+  film.inert = true;
+  function markChapter(time) {
+    let index = 0;
+    chapters.forEach((item, i) => { if (time >= Number(item.dataset.time)) index = i; });
+    if (index === activeChapter) return;
+    chapters[activeChapter].removeAttribute('aria-current');
+    chapters[index].setAttribute('aria-current', 'step');
+    activeChapter = index;
+  }
+
+  function reportError() {
+    cover.hidden = true;
+    errorBox.hidden = false;
+    film.inert = true;
+    if (document.activeElement === document.body) errorBox.querySelector('a').focus();
+  }
+
+  function startAt(time, fromCover) {
+    if (film.error) film.load();
+    errorBox.hidden = true;
+    cover.hidden = true;
+    film.inert = false;
+    film.controls = true;
+    if (fromCover) film.focus({preventScroll: true});
+    if (film.readyState >= 1) film.currentTime = time;
+    else pendingTime = time;
+    markChapter(time);
+    film.play().catch(error => {
+      if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') reportError();
+    });
+  }
+
+  cover.addEventListener('click', () => startAt(0, true));
+  chapters.forEach(item => item.addEventListener('click', () => startAt(Number(item.dataset.time), false)));
+  film.addEventListener('loadedmetadata', () => {
+    if (pendingTime !== null) film.currentTime = pendingTime;
+    pendingTime = null;
+  });
+  film.addEventListener('timeupdate', () => markChapter(pendingTime ?? film.currentTime));
+  film.addEventListener('error', reportError);
+  film.addEventListener('ended', () => {
+    const wasFocused = document.activeElement === film;
+    film.inert = true;
+    film.controls = false;
+    cover.hidden = false;
+    document.querySelector('#label').textContent = '重新播放';
+    if (wasFocused) cover.focus({preventScroll: true});
+  });
+
+  document.querySelector('.note').addEventListener('click', () => {
+    film.pause();
+    notes.showModal();
+  });
+  notes.addEventListener('click', event => {
+    if (event.target === notes) notes.close();
+  });
+</script>
+</body>
+</html>
